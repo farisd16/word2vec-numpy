@@ -81,12 +81,6 @@ def train():
                 sigmoid(neg_sim).reshape(K, 1) * v_neg, axis=0
             )  # (D,)
 
-            grad_c = (pos_prob - 1.0) * v_w  # (D,)
-            grad_neg = sigmoid(neg_sim).reshape(K, 1) * v_w  # (K, D)
-            grad_w = (pos_prob - 1.0) * v_c + np.sum(
-                sigmoid(neg_sim).reshape(K, 1) * v_neg, axis=0
-            )  # (D,)
-
             # Update parameters
             C[context] -= LEARNING_RATE * grad_c
             C[neg_samples] -= LEARNING_RATE * grad_neg
